@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg: 244 243 240;
+  --card: 255 255 255;
+  --primary: 11 31 51;
+  --secondary: 94 92 86;
+  --border: 226 223 216;
+}
+.dark {
+  --bg: 8 20 32;
+  --card: 15 35 54;
+  --primary: 244 243 240;
+  --secondary: 169 180 192;
+  --border: 31 58 85;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--primary));
+  font-family: Manrope, system-ui, sans-serif;
+}
+h1, h2, h3 { font-family: 'Bricolage Grotesque', Manrope, system-ui, sans-serif; letter-spacing: -0.02em; }
+
+:focus-visible { outline: 2px solid #38B6D8; outline-offset: 3px; }
+.text-balance { text-wrap: balance; }
+
+/* Layered-system motif: repeating diagonal hatch, like a datasheet cross-section. */
+.hatch { background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.06) 0 2px, transparent 2px 10px); }
+.shimmer { position: relative; overflow: hidden; background: rgb(var(--border)); }
+.shimmer::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .35), transparent); animation: shimmer 1.6s infinite; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+.marquee-track:hover .animate-marquee,
+.marquee-track:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Hero orchestrated entrance — one deliberate sequence, not repeated elsewhere. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-rise {
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-rise-1 { animation-delay: 0.05s; }
+.hero-rise-2 { animation-delay: 0.2s; }
+.hero-rise-3 { animation-delay: 0.35s; }
+.hero-rise-4 { animation-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero background photo — the 190% background-size (set inline) does the
+   permanent crop/zoom so busy corners of the source photo stay out of frame
+   regardless of motion preference; this animation only adds a slow drift on
+   top. Global reduced-motion rule above floors it to a static frame. */
+@keyframes hero-kenburns {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.06) translate3d(-1%, -1%, 0); }
+}
+.hero-kenburns {
+  animation: hero-kenburns 20s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+}
+
+/* Exploded-layer diagram (TechnicalApproach) — responds to hover/focus, the
+   only place this interaction pattern is used. */
+.exploded-layer {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.exploded-layer-0 { transform: translateZ(0px); transition-delay: 0ms; }
+.exploded-layer-1 { transform: translateZ(14px); transition-delay: 40ms; }
+.exploded-layer-2 { transform: translateZ(28px); transition-delay: 80ms; }
+.group:hover .exploded-layer-1,
+.group:focus-within .exploded-layer-1 { transform: translateZ(46px); }
+.group:hover .exploded-layer-2,
+.group:focus-within .exploded-layer-2 { transform: translateZ(92px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .exploded-layer { transition: none; }
+}
+
+/* Skip layout/paint work for sections that are far below the fold. */
+.cv-auto { content-visibility: auto; contain-intrinsic-size: 1px 700px; }

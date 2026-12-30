@@ -1,0 +1,15 @@
+{
+  "name": "Shri Siddhi Vinayak",
+  "short_name": "SSV",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1F33",
+  "theme_color": "#0B1F33",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
